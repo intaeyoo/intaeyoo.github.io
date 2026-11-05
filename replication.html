@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replication — In Tae Yoo</title>
+<meta name="description" content="Replication data and code for published work by In Tae Yoo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .replication-note {
+    border: 1px solid var(--rule);
+    background: var(--paper-raised);
+    padding: 18px 22px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+  }
+  .replication-note p { margin: 0 0 0.6em; }
+  .replication-note p:last-child { margin: 0; }
+
+  .rep-entry {
+    padding: 20px 0;
+    border-top: 1px solid var(--rule-soft);
+    display: grid;
+    grid-template-columns: 3.5em 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .rep-entry:last-child { border-bottom: 1px solid var(--rule-soft); }
+
+  .rep-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    align-items: center;
+  }
+  .rep-title { font-family: 'Source Serif 4', Georgia, serif; font-size: 1rem; margin-bottom: 4px; }
+  .rep-venue { color: var(--ink-soft); font-style: italic; font-size: 0.9rem; }
+  .rep-desc { font-size: 0.88rem; color: var(--ink-soft); margin-top: 8px; line-height: 1.5; }
+
+  .btn-rep {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid var(--wire);
+    color: var(--wire);
+    padding: 3px 9px;
+    border-radius: var(--radius);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-rep:hover { background: var(--wire); color: #fff; }
+  .btn-rep.doi { border-color: var(--muted); color: var(--muted); }
+  .btn-rep.doi:hover { background: var(--muted); color: #fff; }
+  .btn-rep.zenodo { border-color: var(--accent-soft); color: var(--accent-soft); }
+  .btn-rep.zenodo:hover { background: var(--accent-soft); color: #fff; }
+
+  .pending-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rule);
+    border: 1px solid var(--rule);
+    padding: 3px 9px;
+    border-radius: var(--radius);
+  }
+
+  .struct-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-top: 12px;
+  }
+  .struct-cell {
+    background: var(--paper-raised);
+    padding: 14px 16px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+  .struct-cell strong { display: block; color: var(--ink); margin-bottom: 4px; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  @media (max-width: 600px) {
+    .rep-entry { grid-template-columns: 1fr; }
+    .struct-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="letterhead">
+  <div class="letterhead-inner">
+    <a class="letterhead-name" href="index.html">In Tae Yoo</a>
+    <span class="letterhead-meta">Political Science &amp; Diplomacy · Dankook University</span>
+  </div>
+</header>
+<nav class="site-nav">
+  <a href="index.html">Home</a>
+  <a href="research.html">Research</a>
+  <a href="replication.html" class="current">Replication</a>
+  <a href="cv.html">CV</a>
+  <a href="teaching.html">Teaching</a>
+</nav>
+
+<main>
+
+  <section class="prose">
+    <p class="eyebrow accent">Replication</p>
+    <h1 style="font-size:2rem;">Data &amp; Replication Materials</h1>
+    <p>Replication data and code for quantitative work. Each entry links to a GitHub repository and, where available, a citable archive (Zenodo or Harvard Dataverse). All materials are released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> unless stated otherwise. Contact <a href="mailto:ityoo@dankook.ac.kr">ityoo@dankook.ac.kr</a> with any questions.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Repository Structure</h2></div>
+    <p class="prose" style="font-size:0.9rem;color:var(--ink-soft);margin-bottom:12px;">Each paper repository follows a standard layout. Running <code style="font-family:'IBM Plex Mono',monospace;font-size:0.85em;background:var(--paper-raised);border:1px solid var(--rule);padding:1px 5px;border-radius:2px;">source("code/00_run_all.R")</code> from the project root reproduces all tables and figures in the paper.</p>
+    <div class="struct-grid">
+      <div class="struct-cell"><strong>data/raw/</strong>Original source data, unmodified</div>
+      <div class="struct-cell"><strong>data/processed/</strong>Cleaned and merged analysis datasets</div>
+      <div class="struct-cell"><strong>code/00_run_all.R</strong>Master script — runs the full pipeline</div>
+      <div class="struct-cell"><strong>code/01_data_prep.R</strong>Data cleaning and merging</div>
+      <div class="struct-cell"><strong>code/02_analysis.R</strong>Main models and robustness checks</div>
+      <div class="struct-cell"><strong>code/03_outputs.R</strong>Tables and figures for the paper</div>
+      <div class="struct-cell"><strong>output/tables/</strong>Generated tables (.tex and .csv)</div>
+      <div class="struct-cell"><strong>output/figures/</strong>Generated figures (.pdf and .png)</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Replication Archives</h2></div>
+
+    <!-- ============================================================
+         ADD ENTRIES BELOW — copy one <div class="rep-entry"> block
+         per paper and fill in the fields.
+         ============================================================ -->
+
+    <div class="rep-entry">
+      <span class="pub-year">2026</span>
+      <div>
+        <div class="rep-title">"An Unexpected Link between Export Sanctions and Cyberespionage."</div>
+        <div class="rep-venue">The Korean Journal of International Studies, 24(1): 65–91. (with Juwon Lee)</div>
+        <div class="rep-meta">
+          <span class="tag">SCOPUS</span>
+          <a class="doi-link btn-rep doi" href="https://doi.org/10.14731/kjis.2026.04.24.1.65" target="_blank" rel="noopener">DOI</a>
+          <!-- Replace # with the actual GitHub URL when available -->
+          <a class="btn-rep" href="#" target="_blank" rel="noopener">GitHub</a>
+          <span class="pending-label">Dataverse — pending</span>
+        </div>
+        <div class="rep-desc">Panel data on export sanctions and cyberespionage incidents. R (data.table, fixest). Covers <!-- year range, N -->.</div>
+      </div>
+    </div>
+
+    <div class="rep-entry">
+      <span class="pub-year">2026</span>
+      <div>
+        <div class="rep-title">"Digital Repression Beyond the Masses: How Autocrats Use Online Disinformation to Counter Elite Challenges."</div>
+        <div class="rep-venue">Journal of Information Technology &amp; Politics, Online first. (with Chungsik Moon)</div>
+        <div class="rep-meta">
+          <span class="tag">SSCI</span>
+          <a class="doi-link btn-rep doi" href="https://doi.org/10.1080/19331681.2025.2541279" target="_blank" rel="noopener">DOI</a>
+          <a class="btn-rep" href="#" target="_blank" rel="noopener">GitHub</a>
+          <span class="pending-label">Dataverse — pending</span>
+        </div>
+        <div class="rep-desc">Cross-national time-series data. R (lme4, stargazer). Covers <!-- year range, N -->.</div>
+      </div>
+    </div>
+
+    <div class="rep-entry">
+      <span class="pub-year">2022</span>
+      <div>
+        <div class="rep-title">"Bilateral Cyber Confidence Building Measures in Northeast Asia."</div>
+        <div class="rep-venue">Korean Journal of Defense Analysis, 34(4): 633–656.</div>
+        <div class="rep-meta">
+          <span class="tag">SSCI</span>
+          <a class="doi-link btn-rep doi" href="https://doi.org/10.22883/kjda.2022.34.4.006" target="_blank" rel="noopener">DOI</a>
+          <span class="pending-label">GitHub — pending</span>
+        </div>
+        <div class="rep-desc"><!-- Brief description of data and software used --></div>
+      </div>
+    </div>
+
+    <div class="rep-entry">
+      <span class="pub-year">2019</span>
+      <div>
+        <div class="rep-title">"An Experiment of Community-Based Learning Effects on Civic Participation."</div>
+        <div class="rep-venue">Journal of Political Science Education, 15(4): 443–458. (with Taedong Lee, Hyodong Sohn, and Jungbae An)</div>
+        <div class="rep-meta">
+          <span class="tag">SCOPUS</span>
+          <a class="doi-link btn-rep doi" href="https://doi.org/10.1080/15512169.2018.1498793" target="_blank" rel="noopener">DOI</a>
+          <span class="pending-label">GitHub — pending</span>
+        </div>
+        <div class="rep-desc">Survey experiment data. R (lm, ggplot2). <!-- N --></div>
+      </div>
+    </div>
+
+    <div class="rep-entry">
+      <span class="pub-year">2018</span>
+      <div>
+        <div class="rep-title">"When Does It Get Worse? Economic Inequality, Nationalism And Japan-ROK Dissension."</div>
+        <div class="rep-venue">Korea Observer, 49(3): 517–541.</div>
+        <div class="rep-meta">
+          <span class="tag">SSCI</span>
+          <a class="doi-link btn-rep doi" href="https://doi.org/10.29152/KOIKS.2018.49.3.517" target="_blank" rel="noopener">DOI</a>
+          <span class="pending-label">GitHub — pending</span>
+        </div>
+        <div class="rep-desc">Time-series cross-sectional data on bilateral relations. R. Covers <!-- year range, dyads -->.</div>
+      </div>
+    </div>
+
+    <div class="rep-entry">
+      <span class="pub-year">2017</span>
+      <div>
+        <div class="rep-title">"Power concentration or parity? The conditional influence of power distribution in regional economic integration."</div>
+        <div class="rep-venue">International Relations of the Asia-Pacific, 17(2): 203–232.</div>
+        <div class="rep-meta">
+          <span class="tag">SSCI</span>
+          <a class="doi-link btn-rep doi" href="https://doi.org/10.1093/irap/lcw007" target="_blank" rel="noopener">DOI</a>
+          <span class="pending-label">GitHub — pending</span>
+        </div>
+        <div class="rep-desc">Cross-national panel data. R. Covers <!-- year range, N -->.</div>
+      </div>
+    </div>
+
+    <div class="rep-entry">
+      <span class="pub-year">2016</span>
+      <div>
+        <div class="rep-title">"Free Trade Agreements for the Environment? Regional Economic Integration and Environmental Cooperation in East Asia."</div>
+        <div class="rep-venue">International Environmental Agreements, 16(5): 721–738. (with Inkyoung Kim)</div>
+        <div class="rep-meta">
+          <span class="tag">SSCI</span>
+          <a class="doi-link btn-rep doi" href="https://doi.org/10.1007/s10784-015-9291-8" target="_blank" rel="noopener">DOI</a>
+          <span class="pending-label">GitHub — pending</span>
+        </div>
+        <div class="rep-desc">Dyadic panel on FTAs and environmental treaty formation. R. Covers <!-- year range, N -->.</div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="letterhead-inner">
+    <span class="letterhead-meta">© 2026 In Tae Yoo</span>
+    <span class="letterhead-meta">Department of Political Science and Diplomacy · Dankook University</span>
+  </div>
+</footer>
+
+</body>
+</html>
